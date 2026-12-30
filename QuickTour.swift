@@ -9,6 +9,25 @@ final class PictureSteps:ObservableObject {
   func advance(_ by:Int){index=min(4,max(0,index+by))}
 }
 
+private struct TourBackdrop:View {
+  @Environment(\.colorScheme) private var scheme
+  var body:some View {
+    Canvas { context,size in
+      let pitch:CGFloat = 14
+      var dots=Path()
+      for y in stride(from:size.height.truncatingRemainder(dividingBy:pitch)/2, to:size.height, by:pitch) {
+        for x in stride(from:size.width.truncatingRemainder(dividingBy:pitch)/2, to:size.width, by:pitch) {
+          dots.addEllipse(in:CGRect(x:x-0.9,y:y-0.9,width:1.8,height:1.8))
+        }
+      }
+      context.fill(dots,with:.color(scheme == .dark ? .white.opacity(0.16) : .black.opacity(0.14)))
+    }
+    .background(Color.secondary.opacity(0.08))
+    .clipShape(RoundedRectangle(cornerRadius:14))
+    .allowsHitTesting(false).accessibilityHidden(true)
+  }
+}
+
 private struct TourCard:View {
   @ObservedObject var steps:PictureSteps
   let hotkey:String
@@ -55,7 +74,7 @@ private struct TourCard:View {
   }
   private var history:some View {
     let preview=Bundle.main.resourceURL.flatMap{NSImage(contentsOf:$0.appendingPathComponent("Web/Notes/example.png"))}
-    let entries=[ClipItem(example:"参考图只看颜色和圆角",detail:"文字 · 10 字"),ClipItem(example:"图片",detail:"1280 × 850 px",preview:preview),ClipItem(example:"#0879F5",detail:"颜色")]
+    let entries=[ClipItem(example:"参考图只看颜色和圆角"),ClipItem(example:"图片",detail:"1280 × 850 px",preview:preview),ClipItem(example:"#0879F5",detail:"颜色")]
     return VStack(spacing:15){
       HStack(spacing:12){
         Label("右击菜单栏图标",systemImage:"menubar.rectangle")
@@ -82,7 +101,7 @@ private struct TourCard:View {
       default:history
       }
       if steps.index<4 {toolStrip}
-    }.frame(maxWidth:.infinity,maxHeight:.infinity).background(Color.secondary.opacity(0.08),in:RoundedRectangle(cornerRadius:14))
+    }.frame(maxWidth:.infinity,maxHeight:.infinity).background(TourBackdrop())
   }
   var body:some View {
     VStack(spacing:15) {

@@ -11,16 +11,37 @@ const path=require('node:path'),{pathToFileURL}=require('node:url')
    p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})
    p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())})
    await p.addInitScript(theme=>{
+    window.contactEmail=theme==='dark'?'demo@example.com':''
     window.initialPrefs={theme,size:theme==='light'?'large':'normal'}
-    window.webkit={messageHandlers:{ash:{postMessage:m=>{if(m.op==='preferences')window.saved=JSON.parse(m.value)}}}}
+    window.webkit={messageHandlers:{ash:{postMessage:m=>{window.lastOp=m.op;if(m.op==='preferences')window.saved=JSON.parse(m.value)}}}}
    },theme)
    await p.goto(pathToFileURL(path.resolve('Web/index.html')).href)
    assert.deepEqual(errors,[])
    for(const id of ['appearance','general','history','keys','export','about','toolbar']){
     await p.click('[data-page='+id+']')
+    assert.equal(await p.getAttribute('.prefNav [aria-pressed=true]','data-page'),id)
     assert(!/批量收集|AI 批注|复制整组/.test(await p.innerText('body')))
     assert(await p.evaluate(()=>$('prefBody').scrollWidth<=$('prefBody').clientWidth+1))
    }
+   await p.fill('#prefSearch','作者')
+   assert.equal(await p.textContent('#aboutAuthor'),'ash.yan')
+   assert.equal(await p.textContent('#authorProfile'),'github.com/ashyan-0319')
+   await p.click('#authorProfile')
+   assert.equal(await p.evaluate(()=>window.lastOp),'authorProfile')
+   if(theme==='dark'){
+    assert.equal(await p.textContent('#emailAuthor'),'demo@example.com')
+    await p.click('#emailAuthor')
+    assert.equal(await p.evaluate(()=>window.lastOp),'emailAuthor')
+    await p.click('#copyContact')
+    assert.equal(await p.evaluate(()=>window.lastOp),'copyContact')
+    await p.evaluate(()=>window.ashReceive('contactStatus','copied'))
+    assert.equal(await p.textContent('#contactStatus'),'已复制邮箱')
+   }else{
+    assert.equal(await p.locator('#emailAuthor,#copyContact').count(),0)
+    assert(!(await p.innerText('#prefBody')).includes('邮箱'))
+   }
+   await p.screenshot({path:'qa/about-'+theme+'.png'})
+   await p.fill('#prefSearch','')
    await p.click('[data-page=history]')
    assert(!await p.isChecked('#pref-keepHistory'))
    await p.click('#pref-keepHistory')

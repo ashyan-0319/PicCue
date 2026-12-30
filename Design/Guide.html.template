@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<title>拾图 AI 0.9.2 · 离线使用指南</title>
+<title>拾图 AI 0.9.3 · 离线使用指南</title>
 <style>
 :root{color-scheme:light dark;--bg:#f7f8fa;--ink:#202329;--muted:#525960;--blue:#0962ca;--line:#dce0e7;--fill:#e3edff}
 @media(prefers-color-scheme:dark){:root{--bg:#18191c;--ink:#f5f6f8;--muted:#bec3cc;--line:#36373b;--fill:#193357;--blue:#77b6ff}}
@@ -15,7 +15,7 @@ dialog{border:0;border-radius:10px;padding:0;max-width:96vw;max-height:95vh;back
 .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}kbd{background:var(--fill);color:var(--blue);margin-right:12px;padding:4px 8px;border-radius:6px;font:15px -apple-system,sans-serif}
 @media(max-width:780px){main{display:block}aside{padding-top:12px}nav{display:flex;overflow:auto;margin-top:6px}section{scroll-margin-top:110px;padding:28px 0}a{padding:6px 9px}}
 </style>
-<main><aside><b>拾图 AI</b><em>0.9.2 · 使用指南</em><nav aria-label="目录"><!--nav--></nav></aside><article><!--content--></article></main>
+<main><aside><b>拾图 AI</b><em>0.9.3 · 使用指南</em><nav aria-label="目录"><!--nav--></nav></aside><article><!--content--></article></main>
 <dialog aria-label="查看大图，点按或按 Esc 关闭"><img alt=""></dialog>
 <script>
 const modal=document.querySelector('dialog'),large=modal.querySelector('img')

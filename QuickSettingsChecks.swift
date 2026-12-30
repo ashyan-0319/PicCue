@@ -49,6 +49,21 @@ extension Delegate {
         if #available(macOS 14.4,*),CommandLine.arguments.contains("--photo"){
           try await editorSnapshot().write(to:URL(fileURLWithPath:"history-settings.png"))
         }
+        try await check("document.querySelector('[data-page=about]').click();return document.querySelector('#aboutAuthor').textContent==='ash.yan' && document.querySelector('#authorProfile').textContent==='github.com/ashyan-0319'")
+        if let email = Bundle.main.object(forInfoDictionaryKey:"AshSnapContactEmail") as? String, !email.isEmpty {
+          let board = NSPasteboard.withUniqueName()
+          testBoard = board
+          defer { testBoard=nil;board.releaseGlobally() }
+          try await Task.sleep(nanoseconds:250_000_000)
+          if #available(macOS 14.4,*),CommandLine.arguments.contains("--photo"){
+            try await editorSnapshot().write(to:URL(fileURLWithPath:"about.png"))
+          }
+          try await check("document.querySelector('#copyContact').click();return document.querySelector('#emailAuthor').textContent===window.contactEmail")
+          try await Task.sleep(nanoseconds:300_000_000)
+          guard board.string(forType:.string)==email else{fail("复制邮箱不一致")}
+          try await check("return document.querySelector('#contactStatus').textContent==='已复制邮箱'")
+          print("PASS 关于页署名、邮箱与私有剪贴板复制")
+        }
         print("PASS 工具栏显示、顺序、实际截图按钮、偏好持久化、固定操作和重置")
         exit(0)
       } catch {fail("设置测试 "+String(describing:error))}

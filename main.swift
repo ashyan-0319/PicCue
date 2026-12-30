@@ -129,15 +129,17 @@ final class Delegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler, W
       else { startupHint() }
     }
   }
+  private let contactEmail = Bundle.main.object(forInfoDictionaryKey:"AshSnapContactEmail") as? String ?? ""
   // Preferences are the only page hosted by this window.
   func loadSettings() {
     guard view == nil else {return}
     let config = WKWebViewConfiguration()
     config.websiteDataStore = .nonPersistent()
+    let emailJSON = (try? JSONEncoder().encode(contactEmail)).map { String(decoding:$0,as:UTF8.self) } ?? "\"\""
     config.userContentController.addUserScript(
       WKUserScript(
         source:
-          "window.initialPrefs=\(preferences.script);window.nativeBar=\(CaptureBar.webSpec)",
+          "window.initialPrefs=\(preferences.script);window.nativeBar=\(CaptureBar.webSpec);window.contactEmail=\(emailJSON)",
         injectionTime: .atDocumentStart, forMainFrameOnly: true))
     if testing {
       config.userContentController.addUserScript(
@@ -373,6 +375,23 @@ final class Delegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler, W
     }
     if op == "dragWindow" { window.titleGesture(); return }
     if op == "preferences" { changePreferences(value); return }
+    if op == "authorProfile", !testing, let profile=URL(string:"https://github.com/ashyan-0319") {
+      if !NSWorkspace.shared.open(profile) {call("contactStatus","browser")}
+      return
+    }
+    if op == "copyContact", !contactEmail.isEmpty {
+      guard let board = testing ? testBoard : NSPasteboard.general else {return}
+      board.clearContents()
+      call("contactStatus",board.setString(contactEmail,forType:.string) ? "copied":"failed")
+      return
+    }
+    if op == "emailAuthor", !contactEmail.isEmpty, !testing {
+      guard let url = URL(string:"mailto:\(contactEmail)"), NSWorkspace.shared.open(url) else {
+        call("contactStatus","unavailable")
+        return
+      }
+      return
+    }
     if op == "barPreview" {
       let keys=preferences.captureBar
       if value==keys.joined(separator:","),let data=CaptureBar.preview(keys)?.representation(using:.png,properties:[:]) {

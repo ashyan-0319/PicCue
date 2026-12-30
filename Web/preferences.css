@@ -8,6 +8,7 @@
 .searchBox{position:relative;margin:1px 0 10px}
 .searchBox svg{position:absolute;left:9px;top:8px;pointer-events:none;color:var(--muted)}
 #prefSearch{height:32px;padding:0 6px 0 31px;appearance:none}
+.prefNav button[data-page]{transition:none}
 .prefNav button{flex:none;justify-content:flex-start;gap:9px;min-height:32px;background:none;padding:0 9px}
 .prefNav button[aria-pressed=true]{color:var(--ink);background:var(--selection);font-weight:500}
 #prefReset{color:var(--muted);font-size:var(--fine)}
@@ -46,7 +47,23 @@
 .mini.system:after{background:linear-gradient(to right,#b5cee6 51%,#395777 51%);border-color:#9baec0}
 .schemes button:hover .mini{outline-color:var(--muted)}
 .schemes button[aria-pressed=true] .mini{outline:2px solid var(--focus);outline-offset:2px}
-.aboutMark{margin:36px 0 16px;color:var(--accent)}
+.aboutIntro,.aboutContact>div,.aboutContact dd,.aboutFooter{display:flex;align-items:center}
+.aboutIntro{gap:14px;margin:25px 0 16px}
+.prefBody .aboutIntro h3{font-size:20px;margin-bottom:4px}
+.aboutMark{display:flex;color:var(--accent)}
+.aboutContact{margin:20px 0 16px;padding:0 16px;border:1px solid var(--edge);background:var(--panel);border-radius:12px}
+.aboutContact>div{min-height:46px;gap:12px}
+.aboutContact>div+div{border-top:1px solid var(--edge)}
+.aboutContact dt{color:var(--muted);width:64px;flex:none}
+.aboutContact dd{margin:0;gap:8px;min-width:0;flex:1}
+.aboutContact .aboutLink{background:transparent;padding:0;color:var(--accent);overflow-wrap:anywhere;text-align:left}
+.aboutContact .aboutLink:hover:enabled{background:transparent;text-decoration:underline}
+.aboutContact .aboutLink svg{width:14px;height:14px}
+#copyContact{padding:0;width:30px;flex:none;margin-left:auto;color:var(--muted);background:transparent}
+#copyContact:hover{background:var(--selection);color:var(--ink)}
+.aboutFooter{justify-content:space-between;gap:8px;color:var(--muted);font-size:var(--fine)}
+.aboutFooter button{color:var(--ink);font-size:var(--ui);flex:none}
+@media(max-height:555px){.aboutIntro{margin:12px 0}.aboutContact{margin:14px 0}.aboutContact>div{min-height:41px}}
 .aboutMark svg{width:44px;height:44px}
 @media(max-height:610px){.prefBody{padding:18px 28px}.prefBody h4{margin-top:16px}.schemes{margin-bottom:20px}.mini{height:70px}.prefRow{padding-block:10px}}
 

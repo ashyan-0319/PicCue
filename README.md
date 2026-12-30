@@ -42,6 +42,12 @@ open "output/拾图 AI 验证版.app"
 
 [常用快捷键](Docs/Shortcuts.md) · [隐私与数据](Docs/Privacy.md) · [参与开发](CONTRIBUTING.md) · [版本发布](https://github.com/ashyan-0319/AshSnap/releases)
 
+## 作者与反馈
+
+作者 [ash.yan](https://github.com/ashyan-0319) · [提交问题或建议](https://github.com/ashyan-0319/AshSnap/issues)
+
+在「设置 → 关于拾图」中点击 GitHub 地址即可打开作者主页。
+
 ## 许可与致谢
 
 本项目原创代码采用 [MIT 许可证](LICENSE)。第三方部分保留各自许可，详见 [Notices](Notices/)。

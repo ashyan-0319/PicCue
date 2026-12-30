@@ -54,6 +54,8 @@ extension Delegate {
     clips.readChanges()
     guard let image=clips.items.first,image.image else{fail("图片缺失")}
     put("参考图只看颜色和圆角");clips.readChanges()
+    check(clips.items.first?.subtitle=="10 字" && ClipItem(example:"参考图只看颜色和圆角").subtitle=="10 字","文字卡片底部只显示字数")
+    check(image.subtitle=="1280 × 850 px","图片卡片底部保留尺寸")
     check(clips.restore(image) && board.data(forType:.png)==file,"图片恢复不一致")
     put("保持原来的尺寸，文字居中。");clips.readChanges()
     let external=NotchGeometry(frame:NSRect(x:-1920,y:12,width:1920,height:1080),inset:0,left:nil,right:nil)
