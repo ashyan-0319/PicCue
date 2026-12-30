@@ -49,7 +49,7 @@ extension Delegate {
         if #available(macOS 14.4,*),CommandLine.arguments.contains("--photo"){
           try await editorSnapshot().write(to:URL(fileURLWithPath:"history-settings.png"))
         }
-        try await check("document.querySelector('[data-page=about]').click();return document.querySelector('#aboutAuthor').textContent==='ash.yan' && document.querySelector('#authorProfile').textContent==='github.com/ashyan-0319'")
+        try await check("document.querySelector('[data-page=about]').click();return document.querySelector('.aboutIntro h3').textContent==='拾图 · PicCue' && document.querySelector('#aboutAuthor').textContent==='ash.yan' && document.querySelector('#authorProfile').textContent==='github.com/ashyan-0319'")
         if let email = Bundle.main.object(forInfoDictionaryKey:"AshSnapContactEmail") as? String, !email.isEmpty {
           let board = NSPasteboard.withUniqueName()
           testBoard = board

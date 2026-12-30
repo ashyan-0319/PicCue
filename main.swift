@@ -86,9 +86,9 @@ final class Delegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler, W
   func applicationDidFinishLaunching(_ notification: Notification) {
     if testing {
       #if arch(x86_64)
-      print("AshSnap self-test cpu=x86_64")
+      print("PicCue self-test cpu=x86_64")
       #elseif arch(arm64)
-      print("AshSnap self-test cpu=arm64")
+      print("PicCue self-test cpu=arm64")
       #else
       #error("Unsupported macOS architecture")
       #endif
@@ -356,7 +356,7 @@ final class Delegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler, W
       "return await window.ashReceive(kind,value,data)",
       arguments: ["kind": name, "value": value, "data": data], in: nil, in: .page
     ) { r in
-      if case .failure(let err) = r { NSLog("AshSnap %@: %@", name, err.localizedDescription) }
+      if case .failure(let err) = r { NSLog("PicCue %@: %@", name, err.localizedDescription) }
     }
   }
   func userContentController(

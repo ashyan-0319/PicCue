@@ -1,7 +1,7 @@
 #!/bin/zsh
 set -euo pipefail
 cd "$(dirname "$0")/.."
-app="$PWD/output/拾图 AI 验证版.app/Contents/MacOS/AshSnap"
+app="$PWD/output/拾图 AI 验证版.app/Contents/MacOS/PicCue"
 [[ -x "$app" ]] || ./Scripts/dev.sh build
 out="$PWD/qa/${1:-notes}"
 mkdir -p "$out"

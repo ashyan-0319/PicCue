@@ -267,7 +267,7 @@ extension Delegate {
     filePair.close()
     print("PASS 悬停入口、拖入和替换、收起后两次截图对比、本机文件导入")
     guard comparison==nil else{fail("清空贴图未关闭对比")}
-    let suite="ashsnap.testing."+UUID().uuidString
+    let suite="piccue.testing."+UUID().uuidString
     guard let store=UserDefaults(suiteName:suite) else{fail("无法创建测试域")}
     defer{store.removePersistentDomain(forName:suite)}
     let library=ReferenceTraits(store:store)

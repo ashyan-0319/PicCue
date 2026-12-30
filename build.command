@@ -16,15 +16,15 @@ sources=(main.swift Controls.swift Quick*.swift Vendor/HotKey/*.swift)
 for cpu in x86_64 arm64; do
   echo "Building $cpu (macOS $deployment+)"
   xcrun swiftc -swift-version 5 -target "$cpu-apple-macosx$deployment" \
-    -module-name AshSnap -module-cache-path "$OUT/ModuleCache/$cpu" -O -whole-module-optimization \
-    "${sources[@]}" -o "$OUT/Slices/AshSnap-$cpu"
+    -module-name PicCue -module-cache-path "$OUT/ModuleCache/$cpu" -O -whole-module-optimization \
+    "${sources[@]}" -o "$OUT/Slices/PicCue-$cpu"
 done
-xcrun lipo -create "$OUT/Slices/AshSnap-x86_64" "$OUT/Slices/AshSnap-arm64" -output "$app/Contents/MacOS/AshSnap"
+xcrun lipo -create "$OUT/Slices/PicCue-x86_64" "$OUT/Slices/PicCue-arm64" -output "$app/Contents/MacOS/PicCue"
 cp Info.plist "$app/Contents/"
 /usr/bin/plutil -replace CFBundleIdentifier -string local.ashyan.AshSnapWorkspace.testing "$app/Contents/Info.plist"
 /usr/bin/plutil -replace CFBundleName -string "拾图 AI 验证版" "$app/Contents/Info.plist"
 /usr/bin/plutil -replace CFBundleDisplayName -string "拾图 AI 验证版" "$app/Contents/Info.plist"
-cp -R Web Notices AshSnap.icns "$app/Contents/Resources/"
+cp -R Web Notices PicCue.icns "$app/Contents/Resources/"
 /usr/bin/codesign --force --sign - --timestamp=none "$app"
 ./Scripts/verify-universal.sh "$app"
 echo "$app"

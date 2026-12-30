@@ -1,5 +1,5 @@
-<p align="center"><img src="AshSnap.svg" width="98" alt="拾图 AI"></p>
-<h1 align="center">拾图 AI · AshSnap</h1>
+<p align="center"><img src="PicCue.svg" width="98" alt="拾图 AI"></p>
+<h1 align="center">拾图 AI · PicCue</h1>
 <p align="center">在 Mac 上圈出要改的地方，贴上参考图，把修改意见和图片一起交给同事或 AI。</p>
 <p align="center">macOS 14+ · Apple 芯片与 Intel · Swift / AppKit / SwiftUI / WebKit · MIT</p>
 
@@ -32,19 +32,19 @@
 需要 Mac、macOS 14 或更高版本，以及能构建 macOS 14 应用的 Xcode 和命令行工具。首个公开版本提供源码，运行应用无需 Apple 开发者证书、API 密钥或 Node.js。
 
 ```sh
-git clone https://github.com/ashyan-0319/AshSnap.git
-cd AshSnap
+git clone https://github.com/ashyan-0319/PicCue.git
+cd PicCue
 ./build.command
 open "output/拾图 AI 验证版.app"
 ```
 
 构建脚本生成本机临时签名的通用应用。首次截图时按系统提示授予屏幕录制权限。重新构建后 macOS 可能要求重新授权。若已运行其他拾图版本，请先保存批注和贴图并退出旧版，避免快捷键冲突。
 
-[常用快捷键](Docs/Shortcuts.md) · [隐私与数据](Docs/Privacy.md) · [参与开发](CONTRIBUTING.md) · [版本发布](https://github.com/ashyan-0319/AshSnap/releases)
+[常用快捷键](Docs/Shortcuts.md) · [隐私与数据](Docs/Privacy.md) · [参与开发](CONTRIBUTING.md) · [版本发布](https://github.com/ashyan-0319/PicCue/releases)
 
 ## 作者与反馈
 
-作者 [ash.yan](https://github.com/ashyan-0319) · [提交问题或建议](https://github.com/ashyan-0319/AshSnap/issues)
+作者 [ash.yan](https://github.com/ashyan-0319) · [提交问题或建议](https://github.com/ashyan-0319/PicCue/issues)
 
 在「设置 → 关于拾图」中点击 GitHub 地址即可打开作者主页。
 

@@ -60,7 +60,7 @@ extension Delegate {
     DispatchQueue.main.asyncAfter(deadline:.now()+34){self.fail("快捷键自测超时")}
     func verify(_ good:Bool,_ label:String) {if !good {fail("快捷键验证失败 "+label)}}
     guard let mark=statusImage() else {fail("菜单栏图标缺失")}
-    verify(SnapIcon.paths["ashsnap.status"] != nil && mark === SnapIcon.image("ashsnap.status") &&
+    verify(SnapIcon.paths["piccue.status"] != nil && mark === SnapIcon.image("piccue.status") &&
            mark.isTemplate && mark.size==NSSize(width:16,height:16),"菜单栏单色模板")
     delaying=true
     verify(statusImage() === SnapIcon.image("timer"),"延时图标")

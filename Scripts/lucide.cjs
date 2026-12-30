@@ -27,8 +27,8 @@ const names=Object.keys(vm.runInNewContext(fs.readFileSync('Web/icons.js','utf8'
 for(const name of ['Minimize2','MessageSquarePlus','MessageSquareText','PanelBottomClose','ClipboardPaste','CircleQuestionMark','Expand','PanelTopOpen'])if(!names.includes(name))names.push(name)
 const web=Object.fromEntries(names.map(name=>[name,draw(name)]))
 const native=Object.fromEntries(Object.entries(lookup).map(([key,name])=>[key,draw(name)]))
-// Original menu bar mark, based on AshSnap.svg. The cursor is solid for small sizes.
-native['ashsnap.status']='<path stroke-width="2.55" d="M7.4 2.5H5.6Q2.5 2.5 2.5 5.6V7.4M15 2.5h1.8q3.1 0 3.1 3.1v1.8M2.5 15v1.8q0 3.1 3.1 3.1h1.8"/><path fill="black" stroke="none" d="M8.65 9.9Q8 8.1 9.85 8.8l11.8 5.11q1.88.83-.1 1.46l-4.88 1.55-1.75 4.82q-.72 1.89-1.46-.04Z"/>'
+// Original menu bar mark, based on PicCue.svg. The cursor is solid for small sizes.
+native['piccue.status']='<path stroke-width="2.55" d="M7.4 2.5H5.6Q2.5 2.5 2.5 5.6V7.4M15 2.5h1.8q3.1 0 3.1 3.1v1.8M2.5 15v1.8q0 3.1 3.1 3.1h1.8"/><path fill="black" stroke="none" d="M8.65 9.9Q8 8.1 9.85 8.8l11.8 5.11q1.88.83-.1 1.46l-4.88 1.55-1.75 4.82q-.72 1.89-1.46-.04Z"/>'
 fs.writeFileSync('Web/icons.js','const glyphs='+JSON.stringify(web)+';\n')
 fs.writeFileSync('Web/native-icons.json',JSON.stringify(native,null,2)+'\n')
 console.log('Lucide web',names.length,'AppKit (including status mark)',Object.keys(native).length)

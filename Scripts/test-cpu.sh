@@ -6,7 +6,7 @@ cpu="${1:-$(/usr/bin/uname -m)}"
 case "$cpu" in x86_64|arm64) ;; *) echo 'Expected x86_64 or arm64' >&2; exit 2;; esac
 bundle="$PWD/output/拾图 AI 验证版.app"
 ./Scripts/verify-universal.sh "$bundle"
-app="$bundle/Contents/MacOS/AshSnap"
+app="$bundle/Contents/MacOS/PicCue"
 [[ "$(/usr/bin/plutil -extract CFBundleIdentifier raw "$bundle/Contents/Info.plist")" == local.ashyan.AshSnapWorkspace.testing ]]
 mkdir -p qa
 out="$(/usr/bin/mktemp -d "$PWD/qa/$cpu.XXXXXXXX")"
@@ -19,7 +19,7 @@ check_case() {
   echo "Checking $cpu / $name"
   (cd "$out/$name"
    /usr/bin/arch "-$cpu" "$app" --self-test "$@" >checks.log 2>&1 || { tail -30 checks.log; exit 1; }
-   grep -Fxq "AshSnap self-test cpu=$cpu" checks.log || { tail -20 checks.log; exit 1; }
+   grep -Fxq "PicCue self-test cpu=$cpu" checks.log || { tail -20 checks.log; exit 1; }
    tail -1 checks.log)
 }
 check_case permissions --permissions

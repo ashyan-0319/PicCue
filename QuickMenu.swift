@@ -82,7 +82,7 @@ extension Delegate {
     shortcuts.label(.area).map{"按 "+$0+" 框选截图"} ?? "右击菜单栏的拾图图标，选择「框选截图」"
   }
   func statusImage(_ feedback:String?=nil) -> NSImage? {
-    let symbol=feedback ?? (delaying ? "timer" : "ashsnap.status")
+    let symbol=feedback ?? (delaying ? "timer" : "piccue.status")
     return SnapIcon.image(symbol) ?? SnapIcon.image("viewfinder")
   }
   func updateStatus(icon:String?=nil) {

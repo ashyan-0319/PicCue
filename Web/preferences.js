@@ -11,7 +11,7 @@ const Prefs=(()=>{
   ['toolbar','SlidersHorizontal','工具栏','截图 自定义 图标 排序 显示 隐藏 批注'],
   ['export','ImageDown','复制与导出','保存 隐私 多图 说明 合成图 剪贴板 图片 本地'],
   ['keys','Keyboard','快捷键','全局框选截图 截取窗口 屏幕取色 贴图 显隐 延时 OCR 文字识别 控件 鼠标穿透 权限 屏幕录制 标注 键盘 复制 粘贴 撤销 重做 切换 菜单栏 录入'],
-  ['about','Info','关于拾图','版本 开源 许可 作者 联系方式 GitHub ash.yan ashyan-0319'+(window.contactEmail?' 邮箱 邮件':'')]
+  ['about','Info','关于拾图','PicCue 版本 开源 许可 作者 联系方式 GitHub ash.yan ashyan-0319'+(window.contactEmail?' 邮箱 邮件':'')]
  ];
  let page='appearance',currentKey=model.shortcut;
  let keyMap=null,conflict=false;
@@ -71,7 +71,7 @@ const Prefs=(()=>{
      '<p>点「更改快捷键」可切到 F1 截图、F3 贴图。切换后拾图优先响应这两个键。若系统或其他应用已独占，保留原设置。</p><h4>原屏标注</h4><p>拖动框选，单击选择窗口范围。框选前 Tab 尝试识别纯色控件，R 复用上次范围。选定后双击空白处或回车复制，右击空选区可重选。空格收起工具条，⌘T 或 F 贴图，Esc 逐级取消。</p>'+
      '<h4>批注</h4><p>按 G 打开 批注，单击标位置，拖动框范围。按 ⌘M 收起，点屏幕右下角「继续批注」恢复。⌘V 贴参考图，⌘O 从文件添加。特征选填。回车收起，⌘回车复制。回看时点编号继续编辑。</p><h4>标记工具</h4><p>A 箭头，L 直线，T 文字，R 矩形，O 椭圆，N 编号，P 画笔，B 遮挡，V 移动。滚轮调粗细或字号。文字框内 ⇧回车换行，回车确认，Esc 取消。拖边框移动，双击改字。⌘B 粗体，⌘I 斜体，⌘+ / ⌘− 调字号。I 取色，按住 ⌥ 放大像素。X 在本机识别选区文字并复制。</p>'+
      '<p>方向键逐像素移动。⌘ 加方向键扩大对应边缘，⇧ 加方向键缩小。</p><h4>贴图</h4><p>贴出图片、文字或十六进制色值。点贴图后 E 标注，G 批注，⌘C 复制，1 至 4 旋转或翻转，0 复位。⇧双击缩略，双击关闭。右击可开启鼠标穿透，右击菜单栏中的拾图图标可恢复。</p><p>'+button('checkScreenAccess','检查截图权限…')+button('privacy','打开系统设置…')+'</p>';
-   case 'about':return '<div class="aboutIntro"><span class="aboutMark">'+icon('Layers')+'</span><div><h3>拾图 AI</h3><small>版本 0.9.3（23） · Intel 与 Apple 芯片 · macOS 14 及以上</small></div></div>'+
+   case 'about':return '<div class="aboutIntro"><span class="aboutMark">'+icon('Layers')+'</span><div><h3>拾图 · PicCue</h3><small>版本 0.9.3（23） · Intel 与 Apple 芯片 · macOS 14 及以上</small></div></div>'+
     '<p>在截图上标出位置，写一句或贴上参考图。所有编辑都在本机完成，复制后由你粘贴给 AI。</p>'+
     '<dl class="aboutContact"><div><dt>作者</dt><dd id="aboutAuthor">ash.yan</dd></div>'+
     '<div><dt>GitHub</dt><dd><button id="authorProfile" class="aboutLink" title="在浏览器中打开作者主页">github.com/ashyan-0319'+icon('ArrowUpRight')+'</button></dd></div>'+

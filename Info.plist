@@ -7,9 +7,9 @@
 	<key>CFBundleDisplayName</key>
 	<string>拾图 AI</string>
 	<key>CFBundleExecutable</key>
-	<string>AshSnap</string>
+	<string>PicCue</string>
 	<key>CFBundleIconFile</key>
-	<string>AshSnap.icns</string>
+	<string>PicCue.icns</string>
 	<key>CFBundleIdentifier</key>
 	<string>local.ashyan.AshSnapWorkspace</string>
 	<key>CFBundleLocalizations</key>

@@ -2,7 +2,7 @@
 # Pass an app bundle for a read-only check. The default is the isolated test app.
 set -euo pipefail
 app="${1:-${0:A:h:h}/output/拾图 AI 验证版.app}"
-bin="$app/Contents/MacOS/AshSnap"
+bin="$app/Contents/MacOS/PicCue"
 minimum="$(/usr/bin/plutil -extract LSMinimumSystemVersion raw "$app/Contents/Info.plist")"
 [[ -x "$bin" && "$minimum" == 14.0 ]]
 targets="$(xcrun lipo -archs "$bin")"
