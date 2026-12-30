@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>拾图 · 灵动岛悬停预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#191a1d;color:white;font:14px -apple-system,BlinkMacSystemFont,sans-serif}
+main{max-width:1152px;margin:auto;padding:clamp(14px,4vw,50px) 16px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:10px;flex-wrap:wrap}
+h1{font-size:20px;margin:0}button{font:inherit;color:inherit;border:1px solid #ffffff33;background:#ffffff12;padding:8px 14px;border-radius:10px;cursor:pointer}button:hover{background:#ffffff24}
+#desktop{position:relative;isolation:isolate;height:clamp(295px,53vw,614px);border:7px solid #050505;border-radius:24px;overflow:hidden;background:#405265 url(@lake@) center / cover}
+#bar{background:#f4f8ff7d;backdrop-filter:blur(22px);font-weight:550;display:flex;align-items:center;justify-content:space-between;height:34px;padding:0 21px;color:#16191b;font-size:13px}
+#stage{position:absolute;top:0;left:50%;width:768px;height:256px;transform-origin:center top;pointer-events:none}
+#mask{position:absolute;top:0;left:50%;transform:translateX(-50%);background:#000;overflow:hidden;pointer-events:auto;cursor:default;outline:0}
+img{position:absolute;width:768px;left:50%;transform:translateX(-50%);pointer-events:none}
+#sensor{position:absolute;width:185px;height:34px;left:50%;transform:translateX(-50%);background:black;border-radius:0 0 10px 10px;pointer-events:none}
+#edge{position:absolute;left:50%;transform:translateX(-50%);top:0;width:195px;height:39px;pointer-events:auto}
+p{color:#b1b5bd;line-height:1.65;margin:14px 0 0}strong{color:#eef1f6;font-weight:500}
+@media(max-width:660px){#bar{height:24px;font-size:11px;padding:0 12px}#bar span{display:none}h1{font-size:17px}}
+</style>
+<main><header><h1>拾图　灵动岛悬停预览</h1><button id="play">播放动效</button></header>
+<div id="desktop"><div id="bar">拾图<span>文件　编辑　窗口</span><span style="flex:1"></span><time>10:26</time></div><div id="stage">
+<div id="mask"><img src="@history@" alt="拾图横向剪贴板示例"></div><div id="sensor"></div><div id="edge"></div></div></div>
+<p><strong>把指针移到上方黑色刘海，稍停后再移开。</strong> 这里仅演示展开和收起，使用验证版样图，不读取或修改剪贴板。</p></main>
+<script>
+const $=id=>document.getElementById(id),mask=$('mask'),edge=$('edge'),img=document.querySelector('img');
+let frame,dwell,exit,play,state=[195,34,0],open=false
+function layout(){let scale=Math.min(1,($('desktop').clientWidth-12)/768);$('stage').style.transform='translateX(-50%) scale('+scale+')'}
+function draw([w,h,p]){
+ const r=Math.min(h/3,5+7*p),b=Math.min(h/2,9+20*p)
+ mask.style.width=w+'px';mask.style.height=h+'px'
+ const d=['M',0,0,'Q',r,0,r,r,'L',r,h-b,'Q',r,h,r+b,h,'L',w-r-b,h,'Q',w-r,h,w-r,h-b,'L',w-r,r,'Q',w-r,0,w,0,'Z']
+ mask.style.clipPath='path("'+d.join(' ')+'")'
+ img.style.opacity=Math.max(0,Math.min(1,(p-.48)*2));img.style.top=(-12*(1-p))+'px'
+}
+function toggle(value){
+ if(value===open)return
+ open=value;cancelAnimationFrame(frame)
+ const a=state,target=value?[768,256,1]:[195,34,0],start=performance.now()
+ function step(now){
+  let t=matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,(now-start)/(value?300:220))
+  const q=1-(1-t)**3,r=1-(1-t)**4
+  state=target.map((v,i)=>a[i]+(v-a[i])*(i===0?(value?r:q):i===1&&!value?r:q))
+  draw(state)
+  if(t<1)frame=requestAnimationFrame(step)
+ }
+ frame=requestAnimationFrame(step)
+}
+for(const part of [edge,mask]){
+ part.onpointerenter=()=>{clearTimeout(exit);clearTimeout(dwell);dwell=setTimeout(()=>toggle(true),160)}
+ part.onpointerleave=()=>{clearTimeout(dwell);clearTimeout(exit);exit=setTimeout(()=>toggle(false),300)}
+}
+$('play').onclick=()=>{clearTimeout(play);clearTimeout(exit);toggle(true);play=setTimeout(()=>toggle(false),2200)}
+window.onresize=layout;layout();draw(state)
+</script></html>
+<!-- @notice@ -->

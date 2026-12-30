@@ -1,0 +1,6 @@
+const fs=require('node:fs')
+process.chdir(require('node:path').join(__dirname,'..'))
+const png=p=>'data:image/png;base64,'+fs.readFileSync(p).toString('base64')
+const html=fs.readFileSync('Design/Notch.html.template','utf8').replace('@lake@',png('Web/Lake.png')).replace('@history@','data:image/webp;base64,'+fs.readFileSync('Design/Previews/history.webp').toString('base64')).replace('@notice@',fs.readFileSync('Notices/DynamicNotchKit-MIT.txt','utf8'))
+fs.mkdirSync('qa',{recursive:true})
+fs.writeFileSync('qa/Notch.html',html)

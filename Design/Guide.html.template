@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>拾图 AI 0.9.2 · 离线使用指南</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f8fa;--ink:#202329;--muted:#525960;--blue:#0962ca;--line:#dce0e7;--fill:#e3edff}
+@media(prefers-color-scheme:dark){:root{--bg:#18191c;--ink:#f5f6f8;--muted:#bec3cc;--line:#36373b;--fill:#193357;--blue:#77b6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,sans-serif}
+main{display:grid;grid-template-columns:192px minmax(0,1fr);gap:6vw;max-width:1160px;margin:auto;padding:0 4% 64px}
+aside{position:sticky;top:0;padding:54px 0 12px;align-self:start;background:var(--bg);z-index:1}
+b{font-size:21px}em{font-size:12px;font-style:normal;color:var(--muted);margin-left:8px}
+nav{margin-top:28px;display:grid;gap:5px}a{padding:7px 13px;text-decoration:none;color:var(--muted);border-radius:9px;white-space:nowrap;font-size:15px}
+a:hover{background:var(--line)}a[aria-current]{background:var(--fill);color:var(--blue);font-weight:600}section{padding:54px 0 40px;border-bottom:1px solid var(--line)}
+small{font-size:13px;color:var(--blue);font-weight:600}h1{font-size:clamp(26px,3.5vw,40px);letter-spacing:-.035em;line-height:1.25;margin:8px 0 30px}h2{font-size:18px;margin:25px 0 4px}p{color:var(--muted);margin:0 0 18px;overflow-wrap:anywhere}
+.zoom{display:block;border:0;padding:0;margin:0 0 36px;width:100%;border-radius:13px;overflow:hidden;box-shadow:0 6px 20px #0001;cursor:zoom-in}img{display:block;width:100%}
+dialog{border:0;border-radius:10px;padding:0;max-width:96vw;max-height:95vh;background:transparent;cursor:zoom-out}dialog img{width:auto;max-width:96vw;max-height:95vh;object-fit:contain}dialog::backdrop{background:#090b10d9}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}kbd{background:var(--fill);color:var(--blue);margin-right:12px;padding:4px 8px;border-radius:6px;font:15px -apple-system,sans-serif}
+@media(max-width:780px){main{display:block}aside{padding-top:12px}nav{display:flex;overflow:auto;margin-top:6px}section{scroll-margin-top:110px;padding:28px 0}a{padding:6px 9px}}
+</style>
+<main><aside><b>拾图 AI</b><em>0.9.2 · 使用指南</em><nav aria-label="目录"><!--nav--></nav></aside><article><!--content--></article></main>
+<dialog aria-label="查看大图，点按或按 Esc 关闭"><img alt=""></dialog>
+<script>
+const modal=document.querySelector('dialog'),large=modal.querySelector('img')
+for(const btn of document.querySelectorAll('.zoom'))btn.onclick=()=>{large.src=btn.firstChild.src;large.alt=btn.firstChild.alt;modal.showModal()}
+modal.onclick=()=>modal.close()
+const links=[...document.links],parts=[...document.querySelectorAll('section')]
+function mark(){
+ const index=window.scrollY+innerHeight>=document.documentElement.scrollHeight-2?parts.length-1:Math.max(0,parts.findLastIndex(s=>s.getBoundingClientRect().top<145))
+ links.forEach((a,i)=>{if(i===index)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
+}
+addEventListener('scroll',mark,{passive:true});mark()
+</script></html>

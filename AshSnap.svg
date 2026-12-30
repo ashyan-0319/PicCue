@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+ <linearGradient id="blue" x1=".18" x2=".75" y2="1"><stop stop-color="#78e5ff"/><stop offset=".43" stop-color="#168dff"/><stop offset=".86" stop-color="#1450df"/><stop offset="1" stop-color="#1734b2"/></linearGradient>
+ <linearGradient id="gloss" x1="0" x2=".4" y2="1"><stop stop-color="#fffffe"/><stop offset=".58" stop-color="#f6fbff"/><stop offset="1" stop-color="#c6e8ff"/></linearGradient>
+ <linearGradient id="edge" x2=".3" y2="1"><stop stop-color="#c6f8ff"/><stop offset=".48" stop-color="#4cb8ff"/><stop offset="1" stop-color="#0054ff"/></linearGradient>
+ <linearGradient id="lens" x2=".35" y2="1"><stop stop-color="#fff" stop-opacity=".07"/><stop offset=".85" stop-color="#c5eaff" stop-opacity=".43"/><stop offset="1" stop-color="#fff" stop-opacity=".65"/></linearGradient>
+ <filter id="depth" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+ <path id="tile" d="M512 100H397C290 100 240 105 185 145S100 242 100 397v230c0 155 30 212 85 252s105 45 212 45h230c107 0 157-5 212-45s85-97 85-252V397c0-155-30-212-85-252s-105-45-212-45Z"/>
+ <path id="frame" d="M259 386v-38q0-89 89-89h38m245 0h38q89 0 89 89v38M259 630v38q0 89 89 89h38" fill="none" stroke-width="64" stroke-linecap="round"/>
+ <path id="pointer" d="M447 467Q431 427 471 443L793 583Q835 602 791 617L655 660 608 796Q594 836 577 795Z" stroke-linejoin="round"/>
+</defs>
+<use href="#tile" transform="translate(0 16)" fill="#081c38" opacity=".23" filter="url(#depth)"/>
+<use href="#tile" fill="url(#blue)" stroke="url(#edge)" stroke-width="7"/>
+<rect x="258" y="258" width="500" height="500" rx="90" fill="url(#lens)" stroke="white" stroke-opacity=".49" stroke-width="4"/>
+<use href="#frame" stroke="#004fc2" transform="translate(0 14)" opacity=".42" filter="url(#depth)"/>
+<use href="#frame" stroke="url(#gloss)"/>
+<use href="#pointer" transform="translate(0 18)" fill="#002475" opacity=".48" filter="url(#depth)"/>
+<use href="#pointer" fill="url(#gloss)" stroke="#fff" stroke-width="7"/>
+<path fill="#79b4fe" opacity=".28" d="M455 460L648 655 603 780Q594 810 585 786Z"/>
+</svg>

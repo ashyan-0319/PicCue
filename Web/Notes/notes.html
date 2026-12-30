@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="inline" data-scheme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>拾图 · 批注</title>
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="notes.css">
+</head>
+<body hidden>
+<main id="work">
+ <div id="shot" tabindex="0" role="group" aria-label="单击截图标位置，拖动框选范围。方向键移动准星，回车添加批注。">
+  <img id="base" draggable="false" alt="待修改的截图">
+  <div id="marks"></div><div id="dragFrame" hidden></div><b id="reticle" hidden></b>
+ </div>
+ <div id="cue"><i data-i="MousePointerClick"></i><span id="cueText">点一下标位置，拖动框范围</span><button id="whole"><i data-i="Plus"></i>批注整张</button></div>
+ <div id="sideHeader" class="boardOnly"><h2>批注<span id="total"></span></h2><span class="sp"></span></div>
+ <aside id="notes" aria-label="批注列表" hidden>
+  <div id="empty" class="boardOnly">
+   <h3>在左图上点一下，或拖动框选</h3>
+   <p>写下想改的地方，或按 ⌘V 粘贴参考图。</p>
+  </div>
+  <div id="threads"></div>
+ </aside>
+</main>
+<header id="toolbar" aria-label="批注工具">
+ <span id="grip" title="拖动工具条"><i data-i="GripVertical"></i></span>
+ <button id="back" title="回到截图工具　Esc" aria-label="回到截图工具"><i data-i="ArrowLeft"></i>返回</button>
+ <button id="load" class="boardOnly" title="打开一张原图　⌘O"><i data-i="FolderOpen"></i><span>打开原图</span></button>
+ <button id="restore" class="boardOnly" title="从空白开始"><i data-i="RotateCcw"></i><span>自己试试</span></button>
+
+ <button id="count" title="查看批注列表"><span>批注</span><i data-i="ChevronDown"></i></button>
+ <b class="vline"></b>
+ <button id="undo" aria-label="撤销" title="撤销　⌘Z" disabled><i data-i="Undo2"></i><span>撤销</span></button>
+ <button id="redo" aria-label="重做" title="重做　⇧⌘Z" disabled><i data-i="Redo2"></i><span>重做</span></button>
+ <button id="help" title="如何标注　?" aria-label="如何标注"><i data-i="CircleQuestionMark"></i><span>帮助</span></button>
+ <span id="barSpace"></span>
+ <button id="minimize" class="boardOnly" aria-label="收起批注窗口"><i data-i="Minimize2"></i>收起<kbd id="toggleKey"></kbd></button>
+ <b class="vline"></b>
+ <button id="preview" title="预览给 AI 的合成图" aria-label="预览给 AI 的内容"><i data-i="Eye"></i><span>预览</span></button>
+ <button id="copy" class="primary" title="复制一张带批注的图　⌘回车"><i data-i="Copy"></i><span>复制给 AI</span></button>
+</header>
+<div id="trayList" role="group" aria-label="所有批注" hidden></div>
+<div id="demoHint" hidden>内置示例 · 可点编号修改，或打开自己的截图</div>
+<div id="fileHint" hidden>点一下标位置，拖动框范围</div>
+<div id="drop" hidden><span></span></div>
+<div role="status" id="toast" aria-live="polite" hidden></div>
+<dialog id="crop" aria-labelledby="cropTitle">
+  <div class="dialogHead"><h2 id="cropTitle">框出要参考的部分</h2><button class="icon" data-close aria-label="取消框选"><i data-i="X"></i></button></div>
+  <div class="canvasZone"><div id="cropImage" tabindex="0" role="group" aria-label="在参考图上拖动框选。可用方向键移动，按住 Shift 加方向键调整宽高。"><img id="cropSrc" alt="当前参考图" draggable="false"><div id="cropArea"></div></div></div>
+  <div class="dialogFoot"><button class="bordered" id="useAll">选整张</button><span class="sp"></span><button data-close>取消</button><button class="primary" id="useCrop">使用选区</button></div>
+</dialog>
+<dialog id="traitDialog" aria-labelledby="traitTitle">
+ <div class="dialogHead"><h2 id="traitTitle">添加参考标签</h2><button data-close class="icon" aria-label="关闭"><i data-i="X"></i></button></div>
+ <div class="traitFields">
+  <label>名称<input id="traitName" maxlength="16" autocomplete="off" placeholder="例如，圆角"></label>
+  <label>给 AI 的说明（选填）<textarea id="traitHint" rows="2" maxlength="80" placeholder="只参考按钮的圆角半径，保留原有大小"></textarea></label>
+  <small id="traitHelp"></small>
+  <p id="traitError" role="alert" hidden></p>
+ </div>
+ <div class="dialogFoot"><button id="traitDelete" class="danger">删除</button><span class="sp"></span><button data-close>取消</button><button id="traitSave" class="primary">添加并选中</button></div>
+</dialog>
+<dialog id="out" aria-labelledby="outTitle">
+  <div class="dialogHead"><h2 id="outTitle">发给 AI 的内容</h2>
+   <div class="switch" id="arrangement" role="group" aria-label="合成图排版" hidden>
+    <button id="vertical" aria-pressed="true" title="原图在上，参考图逐张放大">纵向</button>
+    <button id="compact" aria-pressed="false" title="缩短合成图，同一条批注的参考图并排显示">紧凑</button>
+   </div>
+   <div class="switch" role="group" aria-label="预览内容"><button id="showImage" aria-pressed="true">合成图</button><button id="showText" aria-pressed="false">文字说明</button></div><button data-close aria-label="关闭预览" class="icon"><i data-i="X"></i></button></div>
+  <div id="receipt"><div id="sheet" role="button" aria-label="放大合成图" aria-pressed="false" tabindex="0" title="点击放大合成图"></div><pre id="prompt" hidden></pre></div>
+  <div class="dialogFoot"><small id="summary"></small><span class="sp"></span><button id="download" class="bordered"><i data-i="Download"></i><span>保存 PNG</span></button><button id="send" class="primary"><i data-i="Copy"></i><span>复制合成图</span></button></div>
+</dialog>
+
+<dialog id="tips" class="small" aria-labelledby="helpTitle">
+ <div class="dialogHead"><h2 id="helpTitle">直接在图上说清楚</h2><button class="icon" data-close aria-label="关闭提示"><i data-i="X"></i></button></div>
+ <div class="tipsText">
+  <h3>点位置，写一句</h3><p>单击标一个点，拖动框出范围。试试「地点下移 8 px，标题不动」。回车完成这一条，⇧回车换行。点编号可以修改，拖编号可以移动。</p>
+  <h3>需要对照时再加图</h3><p>点取景框图标截参考图，点文件夹图标选文件，也可以按 ⌘V 粘贴。点「裁剪」保留局部。可直接完成，也可展开「参考特征」，按需选择尺寸、颜色、风格、构图。点「＋」新增常用标签，右击自定义标签可以修改或删除。</p>
+  <h3>按 ⌘ 回车复制</h3><p>原图上保留编号和选框。多张参考图默认纵向排列。在预览里点「紧凑」可缩短合成图。粘贴到 AI 对话框前，可以先用「预览」核对，也可以复制文字说明或保存 PNG。</p>
+  <h3 class="boardOnly">去别处找图</h3><p class="boardOnly" id="resumeHint"></p>
+  <p class="inlineOnly">空格收起工具条。Esc 收起批注，再按一次返回截图工具。</p>
+  <p>图片只在本机处理，退出拾图会清空本次批注。</p>
+ </div>
+ <div class="dialogFoot"><button class="boardOnly" id="loadDemo">看示例</button><span class="sp"></span><button data-close class="primary">知道了</button></div>
+</dialog>
+<dialog id="decision" class="small" aria-labelledby="question"><div class="dialogHead"><h2 id="question"></h2></div><p id="detail"></p><div class="dialogFoot"><span class="sp"></span><button data-close>取消</button><button id="proceed" class="primary"></button></div></dialog>
+<script src="../icons.js"></script>
+<script src="notes.js"></script>
+</body></html>

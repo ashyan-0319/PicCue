@@ -1,0 +1,56 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;font-family:-apple-system,"PingFang SC",sans-serif;user-select:none;-webkit-user-select:none}
+body{display:flex;flex-direction:column}
+header,footer,nav,button,figcaption{display:flex;align-items:center}
+header,footer{flex:none;gap:10px;background:var(--panel);padding:10px 15px}
+header{border-bottom:1px solid var(--edge)}
+footer{border-top:1px solid var(--edge);font-size:var(--fine);color:var(--muted);min-height:40px;padding-block:6px}
+small{margin-left:auto;white-space:nowrap}
+button{border:0;background:none;white-space:nowrap;cursor:pointer}
+button:hover{background:var(--soft)}
+nav{margin-right:auto;background:var(--soft);border-radius:8px;padding:3px;gap:2px}
+nav button{padding:0 14px;color:var(--muted)}
+nav button[aria-pressed=true]{background:var(--pop);color:var(--ink);box-shadow:var(--shadow);font-weight:550}
+nav button:hover{color:var(--ink)}
+svg{stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+main,section,figure{display:flex;min-height:0;min-width:0;flex:1;position:relative}
+main{padding:16px;overflow:hidden}
+section{gap:14px}
+figure{margin:0;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+figure img{object-fit:contain;min-height:0;width:100%;flex:1}
+figcaption{font-size:var(--fine);color:var(--muted);gap:8px;font-variant-numeric:tabular-nums}
+b{border-radius:5px;color:var(--ink);background:var(--soft);padding:3px 7px}
+#overlay{align-items:center;justify-content:center}
+#view{position:relative;overflow:hidden;box-shadow:var(--shadow)}
+canvas{width:100%;height:100%;display:block}
+#view.slide{cursor:ew-resize;touch-action:none}
+#divider{position:absolute;top:0;bottom:0;width:2px;transform:translateX(-1px);background:#fff;box-shadow:0 0 5px #0008}
+#divider span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;width:32px;height:32px;background:#fff;color:#252629;line-height:30px;text-align:center;font-size:19px;font-weight:600;white-space:nowrap;box-shadow:0 1px 6px #0004}
+#divider:focus-visible span{outline:2px solid var(--focus)}
+#align{color:var(--accent);min-height:26px}
+#notice{position:absolute;left:50%;transform:translateX(-50%);bottom:24px;background:var(--pop);box-shadow:var(--menu-shadow);padding:9px 14px;border-radius:8px;white-space:nowrap}
+@media(max-width:680px){header,footer{gap:4px;padding-inline:9px}nav button{padding:0 9px}button svg,small{display:none}main{padding:10px}}
+@media(max-width:520px){header button{padding-inline:6px}header{font-size:13px}}
+#heading{font-size:var(--body);font-weight:550;padding-block:7px}
+body.single #pair{margin-right:16px}
+body.single figure+figure{display:none}
+.placeholder{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:13px;color:var(--muted);font-size:var(--ui);border:1.5px dashed var(--slider);border-radius:12px;background:var(--panel)}
+#later{margin-left:auto;background:var(--soft)}
+#later:hover,#file:hover{background:var(--selection)}
+.placeholder strong{color:var(--ink);font-size:var(--body);font-weight:550}
+.actions{display:flex;gap:8px;margin-block:4px}
+.actions button{height:34px;padding:0 14px}
+#file{background:var(--field);border:1px solid var(--outline)}
+@media(max-height:410px){.placeholder{gap:7px}body.single header{padding-block:6px}}
+#pins,#reset{color:var(--accent)}
+#pins{font-size:var(--fine);min-height:28px}
+#drop{position:absolute;inset:8px;display:flex;gap:10px;pointer-events:none}
+#drop div{flex:1;display:grid;place-items:center;border:2px dashed var(--outline);border-radius:10px;background:color-mix(in srgb,var(--panel) 81%, transparent);font-weight:550;font-size:var(--body)}
+#drop div.active{background:color-mix(in srgb,var(--tint) 88%,transparent);color:var(--accent);border:2px solid var(--accent)}
+body.single #drop div:first-child{visibility:hidden}
+figure,#overlay{overflow:hidden}
+#reset{white-space:nowrap}
+@media(max-width:790px){header{gap:4px;padding-inline:9px}nav button{padding:0 9px}button svg,small{display:none}.actions svg,#later svg{display:block}
+body.single #status{font-size:12px;line-height:1.4}}
+@media(max-width:590px){header button,nav button{padding-inline:6px;font-size:13px}#recapture{font-size:0;gap:0}#recapture svg{display:block}.placeholder{font-size:13px}#status{line-height:1.3}}

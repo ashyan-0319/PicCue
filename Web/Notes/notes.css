@@ -1,0 +1,360 @@
+/* Overlay surfaces share Eagle tones and type with the native screenshot strip. */
+*{box-sizing:border-box}
+:root{--paper:var(--pop);--hover:var(--soft);--btn:var(--primary);--mark:var(--blue);--danger:var(--warn);--space:12px;--elev:0 2px 5px #10141a18,0 9px 30px -8px #10141a45}
+:root[data-scheme=dark]{--elev:0 2px 5px #0004,0 10px 28px -4px #0006}
+:root[data-density=compact]{--space:9px}
+html,body{margin:0;width:100%;height:100%;position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;color:var(--ink);font:var(--body)/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+:root[data-mode=inline],:root[data-mode=inline] body{background:transparent}
+:root[data-mode=board] body{background:var(--panel)}
+textarea,input,pre{user-select:text;-webkit-user-select:text}
+button,input,textarea,select{font:inherit;color:inherit}
+button{border:none;background:transparent;display:inline-flex;gap:7px;align-items:center;justify-content:center;min-height:34px;padding:4px 11px;border-radius:7px;cursor:pointer;transition:background .12s,color .12s,box-shadow .12s,transform .09s;white-space:nowrap;font-weight:500;line-height:1.35}
+button:disabled{cursor:default;opacity:.34}
+button:not(:disabled):hover{background:var(--hover)}
+button:not(:disabled):active{transform:scale(.977)}
+button:focus-visible,[tabindex]:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--btn);color:white;padding:7px 15px;font-weight:550}
+button.primary:not(:disabled):hover{background:#0054b5}
+button.text{color:var(--accent);padding:4px 7px}
+button.icon{width:34px;min-height:34px;height:34px;padding:0;flex:none}
+button.bordered{border:1px solid var(--outline);background:var(--paper)}
+button.danger:not(:disabled):hover{color:var(--danger);background:var(--soft)}
+button i{display:contents}
+svg{flex:none;width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h2{font-size:17px;font-weight:640}
+h3{font-size:15px;font-weight:610}
+.sp{flex:1}
+#shot{position:relative;isolation:isolate;cursor:crosshair;touch-action:none;background:white;border-radius:11px;box-shadow:0 0 0 1px #14171a12,0 2px 5px #0916270a,0 16px 36px -20px #192a4538;user-select:none;-webkit-user-select:none}
+#base{display:block;border-radius:inherit;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#marks{position:absolute;inset:0;pointer-events:none}
+.frame,#dragFrame{position:absolute;border:2px solid var(--mark);box-shadow:0 0 0 1.5px #fffe,inset 0 0 0 1px #fffe;border-radius:5px;pointer-events:none}
+.frame.passive{border-color:#49596a;opacity:.85}
+#dragFrame{background:rgba(1,108,231,.07);border-radius:2px}
+.pin{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);display:grid;place-content:center;min-height:38px;width:38px;height:38px;color:white;padding:0;cursor:grab;touch-action:none;border-radius:50%}
+.pin:not(:disabled):hover,.pin:not(:disabled):active{background:none;transform:translate(-50%,-50%)}
+.pin:active{cursor:grabbing}
+.pin span{font-weight:650;font-size:14px;display:grid;place-content:center;width:29px;height:29px;border-radius:50%;border:2.5px solid #fff;background:#263547;box-shadow:0 1px 4px #1114,0 4px 12px #0001}
+.pin[aria-pressed=true] span,.pin:hover span{background:var(--mark)}
+.pin[aria-pressed=true]{z-index:4}
+.pin[aria-pressed=true] span{box-shadow:0 0 0 4px #0069dc26,0 2px 5px #1113}
+.pin.leaf span{border-bottom-left-radius:5px}
+#reticle{position:absolute;width:17px;height:17px;border:2px solid var(--mark);outline:2px solid #fff;box-shadow:0 0 0 4px #0004;translate:-50% -50%;pointer-events:none;border-radius:50%}
+.thread{border:1px solid var(--edge);border-radius:13px;background:var(--paper);box-shadow:var(--shadow);min-width:0}
+.thread.active{padding:12px 16px 11px}
+.thread.focus{border-color:var(--accent)}
+.threadTitle{gap:9px;margin:-2px -5px 7px 0}
+.threadTitle h2{font-size:15px;line-height:1.4;font-weight:620}
+.num{width:23px;height:23px;line-height:23px;text-align:center;font-size:13px;flex:none;font-weight:630;border-radius:50%;color:#fff;background:var(--mark);font-variant-numeric:tabular-nums}
+.threadTitle button{color:var(--muted)}
+.comment{display:block;width:100%;font:inherit;font-size:15px;line-height:1.6;min-height:54px;max-height:136px;resize:none;background:var(--soft);border:1px solid transparent;padding:9px 10px;outline:0;border-radius:8px;transition:border-color .14s,background-color .14s}
+.comment::placeholder{color:var(--muted);opacity:1}
+.comment:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px var(--tint);background:var(--paper)}
+/* Keep the image, its crop and its optional traits together. */
+.threadTitle .remove{font-weight:450;font-size:var(--ui);padding:3px 6px;min-height:28px}
+.reference{display:grid;grid-template-columns:clamp(76px,34%,132px) minmax(0,1fr);gap:9px 12px;align-items:center;border-top:1px solid var(--edge);margin-top:12px;padding-top:11px}
+.thumb{display:flex;height:66px;width:100%;padding:0;border-radius:7px;background:var(--soft);overflow:hidden;box-shadow:inset 0 0 0 1px var(--edge)}
+.thumb canvas{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.thumb:hover:not(:disabled){background:var(--soft);box-shadow:0 0 0 2px var(--accent)}
+.refInfo{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:2px;margin-right:-6px}
+.refTitle{display:flex;min-height:28px;align-items:center;gap:1px;margin-inline-end:0}
+.refTitle strong{font-size:var(--ui);font-weight:600;white-space:nowrap}
+.refTitle button,.disclose{padding:4px 6px;min-height:28px;border-radius:5px;color:var(--muted);font-size:var(--ui);font-weight:450}
+.refTitle button:hover,.disclose:hover{color:var(--ink)}
+.disclose{justify-content:space-between;gap:3px;text-align:left;min-width:0;margin-inline:-6px 0}
+.disclose .refLabel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.disclose.specified,.disclose[aria-expanded=true]{color:var(--accent)}
+
+.disclose[aria-expanded=true] svg{transform:rotate(180deg)}
+.traitBox{grid-column:1/-1;min-width:0}
+#notes .chipList{display:grid;gap:5px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.chipList button{font-size:var(--ui);font-weight:470;border-radius:6px;color:var(--ink);background:var(--soft);min-height:29px;padding:4px 1px;gap:2px}
+.chipList button:hover:not(:disabled){background:var(--hover);box-shadow:inset 0 0 0 1px var(--outline)}
+.chipList button[aria-pressed=true],.chipList button[aria-pressed=true]:hover:not(:disabled){color:var(--accent);background:var(--tint);font-weight:580}
+
+.overlap{margin-top:9px;padding:8px 10px;font-size:var(--ui);border-radius:7px;background:var(--tint)}
+.panelEnd{margin-top:12px;padding-top:10px;border-top:1px solid var(--edge);gap:4px}
+.panelEnd button{min-height:31px;border-radius:7px;padding:5px 9px;gap:5px;font-size:var(--ui);font-weight:490}
+.panelEnd .done{padding-inline:17px;color:var(--accent);background:var(--tint);font-weight:600}
+.panelEnd .done:hover:not(:disabled){color:white;background:var(--btn)}
+.panelEnd svg{height:16px;width:16px;stroke-width:2}
+kbd{font:500 12px/1.3 -apple-system,system-ui,sans-serif;letter-spacing:.15px;display:inline-grid;min-height:20px;padding:2px 5px;border-radius:5px;border:1px solid var(--outline);place-items:center;background:var(--paper);color:var(--muted);white-space:nowrap}
+.collapsed{width:100%;gap:10px;text-align:left;white-space:normal;padding:14px 15px;min-height:66px;border-radius:12px}
+.collapsed .num{background:#344457;align-self:flex-start}
+:root[data-theme=dark] .collapsed .num{background:#536478}
+.collapsed .textColumn{min-width:0;flex:1}
+.collapsed strong,.collapsed small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.collapsed strong{color:var(--ink);font-size:14px;font-weight:590}
+.collapsed small{font-size:13px;font-weight:420;color:var(--muted);margin-top:5px}
+.collapsed svg{color:var(--muted)}
+.collapsed .incomplete{color:var(--danger)}
+#drop{position:fixed;inset:8px;z-index:18;background:var(--tint);border:2px dashed var(--accent);display:grid;place-items:center;border-radius:12px;pointer-events:none;opacity:.94;color:var(--accent);font-size:18px;font-weight:600}
+#toast{position:fixed;bottom:62px;left:50%;transform:translateX(-50%);padding:10px 16px;z-index:1000;background:#20252df5;border:1px solid #fff3;color:white;border-radius:9px;box-shadow:var(--shadow);font-size:14px;line-height:1.5;max-width:90%;width:max-content;pointer-events:none}
+dialog{border:1px solid var(--edge);background:var(--paper);color:var(--ink);padding:0;border-radius:16px;box-shadow:0 18px 64px #1114;max-width:calc(100vw - 36px);max-height:calc(100dvh - 36px);width:min(880px,93vw)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#0d14236b}
+.dialogHead,.dialogFoot{flex:none;flex-wrap:wrap;gap:9px;padding:13px 18px}
+.dialogHead{border-bottom:1px solid var(--edge)}
+.dialogFoot{border-top:1px solid var(--edge)}
+.dialogHead h2{margin-right:auto;font-size:16px}
+.dialogFoot small{font-size:13px;color:var(--muted)}
+.switch{gap:1px;background:var(--soft);border-radius:8px;padding:3px}
+.switch button{font-size:13px;border-radius:6px;min-height:27px}
+.switch [aria-pressed=true]{background:var(--paper);box-shadow:0 1px 3px #0002}
+#receipt{overflow:auto;overscroll-behavior:contain;background:var(--bg);padding:18px}
+#sheet{cursor:zoom-in}#sheet[aria-pressed=true]{cursor:zoom-out}
+#sheet canvas{width:100%;display:block;border-radius:8px;box-shadow:0 1px 6px #10141912;background:white}
+#prompt{background:var(--paper);padding:22px;font:15px/1.9 -apple-system,'PingFang SC',sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px;user-select:text;margin:0}
+.small{width:435px}
+.small #detail{padding:18px 22px 24px;color:var(--muted);font-size:15px}
+.tipsText{overflow:auto;padding:19px 22px 8px}
+.tipsText p{margin:5px 0 18px;color:var(--muted);font-size:14px}
+.canvasZone{height:min(65vh,630px);background:var(--bg);display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden;padding:18px}
+#cropImage{position:relative;user-select:none;touch-action:none;cursor:crosshair;-webkit-user-select:none;box-shadow:0 0 0 1px var(--edge);overflow:hidden}
+#cropSrc{width:100%;height:100%;display:block;pointer-events:none}
+#cropArea{border:2px solid var(--mark);outline:1px solid white;position:absolute;box-shadow:0 0 0 1600px #13182270;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+#work{position:absolute;inset:0}
+#shot{position:absolute;isolation:isolate;box-shadow:0 0 0 1px #151a2118,0 5px 25px #1b212b1f;border-radius:8px}
+:root[data-mode=inline] #shot{background:transparent;border-radius:0;box-shadow:none;outline:1.5px solid var(--primary)}
+:root[data-mode=inline] #base{opacity:1}
+:root[data-mode=inline] .boardOnly,:root[data-mode=board] :is(#back,#grip){display:none!important}
+:root[data-mode=board] #shot{background:white}
+:root[data-mode=board][data-scheme=dark] #shot{box-shadow:0 6px 35px #0003}
+.threadTitle,.refTitle,.collapsed,.panelEnd,.chipList,.dialogHead,.dialogFoot,.switch,#toolbar,#cue{display:flex;align-items:center}
+#toolbar,#trayList,#cue,#notes{position:fixed;z-index:8;background:var(--pop);border:1px solid var(--outline);box-shadow:var(--elev);border-radius:11px}
+#toolbar{height:43px;padding:4px 6px 4px 3px;gap:2px;font-size:var(--ui);z-index:7;max-width:calc(100vw - 12px)}
+#toolbar button{height:31px;min-height:31px;font-size:var(--ui);padding:2px 8px;gap:5px;border-radius:6px}
+#toolbar svg,#notes svg{height:16px;width:16px}
+#toolbar #copy{padding:2px 10px;margin-left:4px}
+#grip{cursor:grab;display:grid;place-items:center;width:16px;height:32px;color:var(--muted)}
+#grip:active,.threadTitle:active{cursor:grabbing}
+#toolbar .vline{width:1px;height:16px;background:var(--edge);margin:0 4px}
+#count{font-weight:560}
+#count[aria-expanded=true]{background:var(--tint);color:var(--accent)}
+#toolbar #restore span{max-width:95px}
+#toolbar #copy:disabled{background:var(--soft);color:var(--muted);opacity:.82}
+:root[data-mode=board] #toolbar{inset:0 0 auto!important;width:100%;max-width:none;height:49px;border:0;border-bottom:1px solid var(--edge);box-shadow:none;border-radius:0;padding-inline:12px;background:var(--bg)}
+:root[data-mode=board] #barSpace{flex:1}
+#demoHint,#fileHint{position:absolute;bottom:14px;left:0;width:100%;text-align:center;font-size:var(--ui);color:var(--muted);pointer-events:none}
+#trayList{max-height:calc(100vh - 102px);width:min(312px,95vw);padding:4px;overflow:auto;z-index:10}
+#trayList .collapsed{min-height:51px;padding:10px;border-radius:8px}
+#trayList .collapsed .textColumn small{margin-top:3px}
+#trayList .collapsed[aria-current=true]{background:var(--tint)}
+#trayList .collapsed[aria-current=true] .num{background:var(--mark)}
+#trayList .listWhole{width:100%;font-size:var(--ui);justify-content:flex-start;padding-left:12px;color:var(--accent)}
+#cue{gap:7px;max-width:calc(100vw - 26px);font-size:var(--ui);padding:3px 5px 3px 11px;white-space:nowrap;z-index:5}
+#cue>svg{color:var(--accent)}
+#cue button{min-height:27px;font-size:var(--ui);padding:2px 7px;color:var(--accent)}
+#notes{width:min(325px,calc(100vw - 20px));max-height:calc(100vh - 22px);overflow:auto;overscroll-behavior:contain;border-radius:12px;scrollbar-width:thin}
+#threads{width:100%}
+.thread,.thread.active{padding:var(--space) 14px calc(var(--space) - 2px);background:none;border:0;border-radius:0;box-shadow:none}
+.threadTitle{cursor:grab;margin:-5px -6px 6px 0}
+.threadTitle h2{font-size:var(--body)}
+.comment{min-height:42px;max-height:128px;line-height:1.55;font-size:var(--body);padding:9px 10px;background:var(--soft);border-radius:7px}
+.comment:focus{background:var(--field);border-color:var(--focus)}
+#notes .reference{gap:8px 10px;padding-top:10px;margin-top:10px}
+#notes .panelEnd{padding-top:9px;margin-top:10px}
+#notes .refOps{display:flex;align-items:center;gap:4px;margin-left:-4px}
+#notes .refOps button{width:32px;height:32px;padding:0;color:var(--muted);border-radius:6px}
+#notes .refOps button:is(:hover,:focus-visible){color:var(--ink);background:var(--soft)}
+#notes .refOps button:active{color:var(--accent);background:var(--tint)}
+:root[data-size=large] #notes{width:min(364px,calc(100vw - 20px))}
+:root[data-density=compact] #notes .thumb{height:57px}
+[data-scheme=dark] .collapsed .num{background:#536478}
+#shot:focus{outline:none}
+#shot:focus-visible{box-shadow:0 0 0 2px var(--focus)}
+#marks .pin{min-height:34px;width:34px;height:34px}
+.pin span{width:26px;height:26px;font-size:13px}
+#shot .frame.passive{border-color:#374c61}
+#shot .pin:not(:disabled):active{transform:translate(-50%,-50%)}
+#shot .frame{border-radius:4px}
+dialog{max-width:calc(100vw - 22px);max-height:calc(100vh - 24px);padding:0;border-radius:14px;box-shadow:var(--elev)}
+.dialogHead,.dialogFoot{padding:10px 14px}
+.dialogHead button,.dialogFoot button{font-size:var(--ui);min-height:31px}
+#receipt{min-height:0;background:var(--panel);padding:14px}
+#sheet canvas{box-shadow:0 1px 4px #181a2310}
+#prompt{font-size:var(--body);padding:16px}
+#toast{bottom:24px;z-index:25}
+#drop{font-size:17px}
+#decision #detail{padding:18px 16px 22px}
+#crop .canvasZone{height:min(68vh,720px);background:var(--panel)}
+#cropImage{flex:none}
+.tipsText{font-size:var(--body)}
+#cropping,#notes,#toolbar,#trayList{transition:none}
+#toolbar button{padding-inline:7px;gap:4px}
+#toolbar #restore{color:var(--ink)}
+
+#toolbar #count[aria-expanded=true] svg{transform:rotate(180deg)}
+#toolbar .vline{margin-inline:3px}
+#notes.slim .thread.active{padding-inline:11px}
+#notes.slim .reference{grid-template-columns:30% minmax(0,1fr)}
+#notes.slim .panelEnd .done{padding-inline:12px}
+#notes.slim .chipList button{font-size:12px}
+
+#notes .threadTitle{position:sticky;top:0;z-index:2;background:var(--pop);box-shadow:0 -8px 0 4px var(--pop)}
+#notes .panelEnd{position:sticky;bottom:0;z-index:2;background:var(--pop);box-shadow:0 8px 0 4px var(--pop)}
+#notes .reference{scroll-margin-top:37px;scroll-margin-bottom:49px}
+#notes .chipList button:focus-visible{outline-width:1px;outline-offset:1px}
+#notes .chipList [aria-pressed=true]:focus-visible{outline:none;box-shadow:0 0 0 1px var(--accent)}
+#toolbar #count{min-width:94px}
+@media(max-width:850px){
+ :root[data-mode=inline] #toolbar :is(#undo,#redo,#preview) svg{display:none}
+ #toolbar button{padding-inline:6px}
+}
+@media(max-width:720px){
+ :root[data-mode=inline] #toolbar :is(#copy svg,#back svg),#toolbar .vline{display:none}
+ #toolbar button{font-size:13px;padding-inline:5px}
+ #toolbar #count{min-width:81px}
+ .dialogFoot small{flex-basis:100%}
+ .dialogHead h2,.dialogHead .switch button{font-size:13px}
+}
+@media(max-width:525px){
+ #toolbar{padding-inline:3px;gap:0}
+ #toolbar button{font-size:12px;padding-inline:4px}
+ #toolbar #count{min-width:0}
+}
+/* On a short screen, keep optional traits above the action bar. */
+#notes.condensed .reference{padding-top:8px;margin-top:8px;row-gap:6px}
+#notes.condensed .thumb{height:54px}
+#notes.condensed .comment{max-height:80px}
+#notes.condensed .panelEnd{margin-top:8px}
+#notes.condensed .refInfo{gap:0}
+#notes.condensed .refInfo button{min-height:26px}
+#notes{scroll-padding-top:36px;scroll-padding-bottom:46px}
+#toolbar,#notes{font-variant-numeric:tabular-nums}
+#notes .threadTitle .danger:hover{color:var(--warn)}
+#notes .chipList button[aria-pressed=true]:hover{color:var(--accent)}
+
+/* A window has room for a permanent index. Keep the image at the same
+   scale and position while the selected item grows, scrolls or collapses. */
+:root[data-mode=board]{--rail:clamp(302px,33vw,358px)}
+:root[data-mode=board][data-size=large]{--rail:clamp(314px,34vw,384px)}
+:root[data-mode=board] :is(.inlineOnly,#count,#cue){display:none!important}
+:root[data-mode=inline] :is(#whole,#help)>svg{display:none}
+:root[data-mode=board] #work{inset:49px var(--rail) 0 0}
+:root[data-mode=board] #toolbar{padding-inline:14px;gap:4px}
+:root[data-mode=board] #toolbar button{gap:6px;padding-inline:9px}
+:root[data-mode=board] #toolbar #copy{margin-left:2px;padding-inline:12px}
+:root[data-mode=board] #toolbar #restore:not(:hover){color:var(--muted)}
+#toggleKey{font-size:12px;border:none;background:transparent;padding-inline:0}
+:root[data-mode=board] :is(#fileHint,#demoHint){width:calc(100% - var(--rail));bottom:17px;padding-inline:12px}
+:root[data-mode=board] #shot{border-radius:3px}
+:root[data-mode=board] :is(#notes,#sideHeader){
+ position:fixed;right:0;left:auto;width:var(--rail);background:var(--bg);
+ box-shadow:none;border:0;border-left:1px solid var(--edge);border-radius:0
+}
+:root[data-mode=board] #sideHeader{
+ z-index:6;top:49px;height:49px;border-bottom:1px solid var(--edge);
+ display:flex;align-items:center;padding-inline:16px 10px
+}
+#sideHeader h2{font-size:var(--body);font-weight:620}
+#total{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+#sideHeader button{font-size:var(--ui);color:var(--accent);padding-inline:6px;gap:4px;min-height:30px}
+:root[data-mode=board] #notes{top:98px;bottom:0;max-height:none;z-index:5;scroll-padding-block:42px 54px}
+#empty{padding:24px 16px;color:var(--muted);font-size:var(--ui);line-height:1.7}
+#empty h3{font-size:var(--body);color:var(--ink);font-weight:540;margin-bottom:5px}
+:root[data-mode=board] #notes .thread{padding:0;border-bottom:1px solid var(--edge)}
+:root[data-mode=board] #notes .collapsed{padding:14px 16px;gap:10px;border-radius:0}
+:root[data-mode=board] #notes .collapsed:focus-visible{outline-offset:-2px}
+:root[data-mode=board] #notes .collapsed:hover .num{background:var(--mark)}
+:root[data-mode=board] #notes .thread.active{padding:16px 16px 14px;background:var(--bg)}
+:root[data-mode=board] #notes :is(.threadTitle,.panelEnd){cursor:default;background:var(--bg)}
+:root[data-mode=board] #notes .threadTitle{top:5px;box-shadow:0 -7px 0 4px var(--bg);margin-bottom:10px}
+:root[data-mode=board] #notes .panelEnd{bottom:8px;box-shadow:0 9px 0 4px var(--bg)}
+:root[data-mode=board] #notes .comment{min-height:68px;background:var(--panel);border-color:var(--outline)}
+:root[data-mode=board] #notes .comment:focus{background:var(--field);border-color:var(--focus)}
+:root[data-mode=board] #notes .collapsed strong{font-size:var(--body)}
+:root[data-mode=board] #notes .collapsed small{font-size:var(--ui);font-family:inherit;line-height:1.5}
+:root[data-mode=board] #notes.slim .thread.active{padding-inline:12px}
+:root[data-mode=board] #notes.slim .refTitle button{padding-inline:4px}
+:root[data-mode=board] #notes.condensed .comment{min-height:55px}
+@media(max-width:960px){
+ :root[data-mode=board] #toolbar{padding-inline:9px;gap:2px}
+ :root[data-mode=board] #toolbar :is(#undo,#redo,#help){width:32px;padding:0}
+ :root[data-mode=board] #toolbar :is(#undo,#redo,#help) span{display:none}
+ :root[data-mode=board] #toolbar button svg{display:block}
+}
+@media(max-width:760px){
+ :root[data-mode=board] #toolbar button{padding-inline:6px;font-size:13px}
+ :root[data-mode=board] #toolbar :is(#toggleKey,#restore svg,#help span){display:none}
+ :root[data-mode=board] :is(#fileHint,#demoHint){font-size:12px;bottom:11px}
+}
+
+@media(max-height:560px){
+ :root[data-mode=board] #sideHeader{height:41px}
+ :root[data-mode=board] #notes{top:90px}
+ :root[data-mode=board] #notes.condensed .thread.active{padding-block:10px}
+ :root[data-mode=board] #notes.condensed .threadTitle{top:4px;margin-top:0;margin-bottom:6px}
+ :root[data-mode=board] #notes.condensed .comment{min-height:42px;padding-block:7px}
+ :root[data-mode=board] #notes.condensed .reference{margin-top:6px;padding-top:6px;row-gap:6px}
+ :root[data-mode=board] #notes.condensed .thumb{height:52px}
+ :root[data-mode=board] #notes.condensed .panelEnd{margin-top:7px;padding-top:6px;bottom:6px;box-shadow:0 7px 0 2px var(--bg)}
+ :root[data-mode=board] #notes .collapsed{padding-block:11px;min-height:54px}
+}
+
+/* A separate window can devote the full rail to the crop. Inline notes
+   stay compact so they don't obstruct the selection on the screen. */
+.noteHead{display:contents}
+:root[data-mode=board] #notes .noteHead{
+ display:flow-root;position:sticky;top:0;z-index:2;padding:6px 0;
+ background:var(--bg);box-shadow:0 -4px 0 4px var(--bg)
+}
+:root[data-mode=board] #notes .noteHead .threadTitle{position:static;box-shadow:none;margin-top:0}
+:root[data-mode=board] #notes .thread.active{padding-top:4px}
+:root[data-mode=board] #notes .reference{grid-template-columns:minmax(0,1fr);row-gap:6px;scroll-margin-block:110px 54px}
+:root[data-mode=board] #notes .refInfo{
+ grid-row:1;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:2px
+}
+:root[data-mode=board] #notes .refTitle{display:contents}
+:root[data-mode=board] #notes .refTitle .sp{display:none}
+:root[data-mode=board] #notes .refInfo .disclose{
+ grid-row:1;grid-column:2;margin:0 0 0 2px;justify-self:start;max-width:100%
+}
+:root[data-mode=board] #notes .refInfo .disclose svg{flex:none}
+:root[data-mode=board] #notes .refInfo .refLabel{min-width:0}
+:root[data-mode=board] #notes .thumb{
+ grid-row:2;min-width:0;height:auto;aspect-ratio:var(--crop-ratio);
+ min-height:56px;max-height:clamp(96px,24vh,216px);position:relative;
+}
+:root[data-mode=board] #notes .thumb canvas{position:absolute;inset:0}
+:root[data-mode=board] #notes .reference .traitBox{grid-row:3}
+:root[data-mode=board] #notes .thread:has([data-ref="1"]):not(:has([data-ref="2"])){
+ --open-a:0px;--open-b:0px
+}
+:root[data-mode=board] #notes .thread:has([data-ref="0"] .disclose[aria-expanded=true]){--open-a:35px}
+:root[data-mode=board] #notes .thread:has([data-ref="1"] .disclose[aria-expanded=true]){--open-b:35px}
+:root[data-mode=board] #notes .thread:has([data-ref="1"]):not(:has([data-ref="2"])) .thumb{
+ max-height:clamp(100px,calc((100vh - 402px - var(--open-a) - var(--open-b))/2),206px)
+}
+:root[data-mode=board] #notes .reference button{scroll-margin-block:114px 52px}
+:root[data-mode=board] #notes.condensed .thumb{height:auto;max-height:clamp(88px,21vh,140px)}
+#out{width:min(1040px,95vw)}
+#arrangement button{padding-inline:12px}
+@media(max-width:720px){
+ #out .dialogHead{gap:6px;padding-inline:10px}
+ #out .switch button{padding-inline:8px}
+}
+.traitBox{display:grid;grid-template-columns:minmax(0,1fr) 29px;gap:5px}
+.traitBox .addTrait,.customList button{background:var(--soft);font-size:var(--ui);min-height:29px;padding:3px 8px;border-radius:6px;gap:3px}
+.traitBox .addTrait{color:var(--accent)}
+.traitBox .addTrait:hover,.customList button:hover{box-shadow:inset 0 0 0 1px var(--outline)}
+.customList{display:flex;flex-wrap:wrap;gap:5px;grid-column:1/-1}
+.customList:empty{display:none}
+.customList button:focus-visible{outline-width:1px;outline-offset:1px}
+.customList button{max-width:100%}
+.customList button span{overflow:hidden;text-overflow:ellipsis}
+.customList button[aria-pressed=true]{color:var(--accent);background:var(--tint)}
+#traitDialog{width:360px}
+.traitFields,.traitFields label{display:grid;gap:6px}
+.traitFields{padding:16px;gap:14px;overflow:auto;font-size:var(--ui)}
+.traitFields :is(input,textarea){width:100%;border:1px solid var(--outline);background:var(--field);padding:8px 10px;border-radius:6px;resize:none}
+#traitError,#traitDelete{color:var(--warn)}
+#notes .pathChoice,#fileHint .pathChoice{display:flex;grid-column:1/-1;align-items:center;gap:6px;min-width:0;max-width:100%;height:28px;padding:3px 7px;background:var(--soft);color:var(--muted);font-size:var(--fine);pointer-events:auto}
+.pathChoice span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pathChoice strong,.pathChoice svg{flex:none;font-weight:500;color:var(--accent)}
+#notes .pathChoice[aria-pressed=true],#fileHint .pathChoice[aria-pressed=true]{background:var(--tint);color:var(--accent)}
+#fileHint .pathChoice{margin:auto}
+#fileHint:has(.pathChoice){bottom:6px}
+.pathChoice:hover{outline:1px solid var(--outline)}

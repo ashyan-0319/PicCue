@@ -1,0 +1,77 @@
+/* Shared by board, single-image editor, popovers, export review and settings. */
+:root{
+ color-scheme:light;--bg:#fff;--panel:#f8f9fa;--field:#fff;--edge:#e2e3e5;--outline:#d5d7da;
+ --ink:#2c2f32;--muted:#62676d;--soft:#edeef0;--selection:#e4e6e9;--pop:#fff;
+ --accent:#0064cb;--tint:#e3efff;--primary:#006bd9;--pressed:#005dbf;--focus:#1676d9;
+ --shadow:0 1px 4px #0001;--menu-shadow:0 8px 32px #161a2526,0 1px 4px #0001;
+ --bar:48px;--side:232px;--right:276px;--ui:13px;--body:14px;--fine:12px;--gut:16px;--row:30px;--tile:58px;
+ --blue:#006cd9;--purple:#147967;--link:#006657;--warn:#b43625;--slider:#c6c8cb;
+}
+:root[data-scheme=dark]{
+ color-scheme:dark;--bg:#18191c;--panel:#1f2023;--field:#191a1d;--edge:#313235;--outline:#3a3c40;
+ --ink:#f8f9fb;--muted:#a9abb0;--soft:#2b2c2f;--selection:#353639;--pop:#252629;
+ --accent:#68b1ff;--tint:#203b59;--focus:#3297ff;--shadow:0 1px 6px #0003;
+ --menu-shadow:0 12px 44px #0007,0 0 0 1px #ffffff09;--link:#79d6be;--warn:#ff9482;--slider:#525357
+}
+:root[data-size=large]{--ui:15px;--body:16px;--fine:13px;--row:34px;--tile:62px;--right:302px}
+:root[data-density=compact]{--row:28px;--tile:48px;--gut:12px}
+@media(max-width:1150px){:root{--side:206px;--right:259px;--gut:13px}:root[data-size=large]{--right:275px}}
+@media(max-width:985px){:root,:root[data-size=large]{--side:182px;--right:242px;--gut:12px}}
+@media(max-width:875px){:root,:root[data-size=large]{--side:166px;--right:232px;--gut:10px}}
+body,.studio body,.studio{background:var(--bg);color:var(--ink);font-size:var(--ui)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{border-radius:5px;min-height:var(--row);padding:0 9px;font-weight:400;gap:6px;transition:background-color .11s,color .11s;cursor:default}
+button:active:not(:disabled){transform:none;background:var(--selection)}
+button:disabled{opacity:.36}
+button.primary,#empty button{background:var(--primary);color:white;font-weight:500}
+button.primary:hover:not(:disabled),button.primary:active:not(:disabled){background:var(--pressed)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+svg{width:16px;height:16px;stroke-width:1.7}
+small{color:var(--muted);font:400 var(--fine) -apple-system,'PingFang SC',sans-serif;font-variant-numeric:tabular-nums}
+.bar,.bottom{display:flex;align-items:center;flex:none;min-width:0;padding:0 12px;gap:2px}
+.bar{height:var(--bar)}
+.bar :is(button,svg){flex:none}
+.bar button,.bottom button{padding:0 7px}
+.bar button svg,.bottom button svg{width:17px;height:17px}
+.bar button:not(.primary) svg,.bottom button svg{opacity:.86}
+.bar s{margin:0 6px;height:16px}
+.bar em{height:100%}
+.menu,dialog,#alert,#boardMsg{box-shadow:var(--menu-shadow);border:1px solid var(--outline);background:var(--pop);color:var(--ink);border-radius:10px;backdrop-filter:none;-webkit-backdrop-filter:none}
+dialog{padding:20px;font-size:var(--body);border-radius:12px}
+dialog::backdrop{background:#10111455}
+dialog h2{font-size:16px;font-weight:600}
+dialog .row button,.menu>button,.modalTop button,#align,.briefBar button,#empty button{border-radius:5px}
+.modalTop button{background:none}
+.menu>button{min-height:30px}
+.menu>button:hover:not(:disabled){background:var(--primary)}
+#boardMsg{pointer-events:none;padding:10px 16px;position:fixed;left:50%;top:56px;transform:translateX(-50%);z-index:100;max-width:80%}
+#boardMsg,#alert{border-radius:7px;font-size:var(--ui)}
+.studio header{display:flex;position:absolute;inset:0 0 auto;padding-left:88px;background:var(--panel);border-bottom:1px solid var(--edge)}
+.studio header button{height:30px}
+.studio header .split,.split{background:none;color:var(--ink);margin:0;border-radius:5px}
+.studio header .split button{border:0;padding:0 4px}
+.studio header .split button:hover{background:var(--soft)}
+.studio header .split svg{width:16px}
+.studio footer{display:flex;position:absolute;inset:auto 0 0;height:40px;background:var(--panel);border-top:1px solid var(--edge)}
+.studio #dock{display:flex;position:absolute;inset:auto 0 40px;gap:3px;padding:0;height:78px;justify-content:center}
+#guide{font-size:var(--fine);color:var(--muted)}
+#dock .tools{background:var(--panel);color:var(--ink);box-shadow:none;border:1px solid var(--edge);height:44px;border-radius:8px;padding:5px 6px;gap:1px}
+#dock .tools button{height:32px;min-height:32px;width:36px;border-radius:5px}
+#dock .tools button:hover:not(:disabled){background:var(--selection)}
+#dock .tools button[aria-pressed=true]{color:var(--accent);background:var(--tint)}
+#dock .tools s{background:var(--edge);height:18px}
+#dock .tools svg{width:18px;height:18px}
+#dock .tools #color{width:48px}
+#color b{border:1px solid var(--outline);width:18px;height:18px}
+.studio main{inset:48px 0 118px;background:var(--bg)}
+.studio body.comparing .line{inset:48px 0 auto;border-bottom:1px solid var(--edge)}
+.studio .comparing main{top:97px}
+.studio .comparing #trial{display:none}
+body.example:not(.comparing) :is(#paper,#image,#ink){border-radius:5px}
+:is(#modes,#widths,#labelStyle>.row,#arrowStyle>.row){border-radius:6px;background:var(--soft)}
+:is(#modes,#widths,#labelStyle,#arrowStyle) button{border-radius:4px}
+#dock .tools #color svg{width:13px}
+@media(max-width:1060px){header kbd{display:none}header.bar button{padding-inline:5px}}
+@media(max-width:920px){header.bar button[data-act=open],header.bar button[data-act=paste]{font-size:0;gap:0}header.bar s{margin:0 2px}.studio .comparing #differenceInfo{display:none}}
+@media(prefers-contrast:more){:root[data-scheme]{--muted:var(--ink);--outline:currentColor}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

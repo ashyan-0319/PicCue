@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN" data-scheme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>截图对比</title><link rel="stylesheet" href="../theme.css"><link rel="stylesheet" href="compare.css"></head>
+<body>
+<header>
+ <strong id="heading" hidden>已保留第一张图</strong>
+ <button id="later" hidden title="最小化并保留第一张图　⌘M"><i data-icon="Minus"></i>稍后对比</button>
+ <nav aria-label="对比模式">
+  <button data-mode="pair" aria-pressed="true" title="并排查看两张完整贴图　1"><i data-icon="Images"></i>并排</button>
+  <button data-mode="slide" aria-pressed="false" title="拖动分界线　2"><i data-icon="SplitSquareHorizontal"></i>滑动</button>
+  <button data-mode="diff" aria-pressed="false" title="标出像素变化　3"><i data-icon="Blend"></i>差异</button>
+ </nav>
+ <button id="recapture" title="重新截取右侧图片"><i data-icon="Scan"></i>再截一张</button>
+ <button id="swap" title="交换左右贴图　X"><svg viewBox="0 0 24 24"><path d="M3 7h18l-4-4M21 17H3l4 4"/></svg>交换</button>
+ <button id="copy" class="primary" disabled title="复制当前对比图　⌘C"><i data-icon="Copy"></i>复制对比图</button>
+</header>
+<main>
+ <section id="pair" hidden><figure><img alt="贴图 A"><figcaption></figcaption></figure><figure><img alt="贴图 B"><figcaption></figcaption></figure></section>
+ <section id="waitingPane" hidden>
+  <div class="placeholder">
+   <strong>添加修改后的图片</strong>
+   <div class="actions">
+    <button id="capture" class="primary"><i data-icon="Scan"></i>截图</button>
+    <button id="file" title="选择本机图片　⌘O"><i data-icon="FolderOpen"></i>选文件</button>
+   </div>
+   <span>拖入贴图或按 ⌘V 粘贴</span>
+   <button id="pins">选择已有贴图<i data-icon="ChevronDown"></i></button>
+  </div>
+ </section>
+ <section id="overlay" hidden><div id="view">
+  <canvas></canvas><div id="divider" tabindex="0" role="slider" aria-label="拖动切换左右贴图" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span>‹ ›</span></div>
+ </div></section>
+ <div id="drop" hidden><div>替换左图</div><div>替换右图</div></div>
+ <output id="notice" hidden></output>
+</main>
+<footer><span id="status" role="status">正在载入贴图…</span>
+ <button id="align" hidden></button><button id="reset" hidden>复位</button><small id="escape">Esc 退出</small></footer>
+<script src="../icons.js"></script><script src="../align.js"></script><script src="compare.js"></script></body></html>
